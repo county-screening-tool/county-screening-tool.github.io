@@ -189,7 +189,7 @@ function render(){
   $('count').innerHTML=`<strong>${lookAll.toLocaleString('en-US')}</strong> of ${scope} flagged "Look closer" (gap more than ${k===1?'':'2 × '}the typical miss of ${fmt(MISS)}). Listing <strong>${list.length.toLocaleString('en-US')}</strong> with the current filters. Northeast and West counties are not shown yet.`;
   const shown=list.slice(0,limit);
   $('rows').innerHTML=shown.length?shown.map((r,i)=>{const look=Math.abs(r.gap)>thr;const g=r100(r.value)-r100(r.pred);
-    return `<tr><td class="n">${i+1}</td><td><span class="cty">${esc(r.name)}</span> <span class="st">${esc(r.state)}</span></td><td class="n">${fmt(r100(r.value))}</td><td class="n">${fmt(r100(r.pred))}</td><td class="gapcell">${bar(r.gap)}<span class="gtxt">${g>=0?'+':'−'}${fmt(Math.abs(g))} ${g>=0?'above':'below'} estimate</span></td><td><span class="tag ${look?'look':'skip'}">${look?'Look closer':'Skip'}</span>${r.hv?'<span class="hv">High-value county: model tends to underpredict these</span>':''}</td></tr>`}).join('')
+    return `<tr><td class="n">${i+1}</td><td><span class="cty">${esc(r.name)}</span> <span class="st">${esc(r.state)}</span></td><td class="n">${fmt(r100(r.value))}</td><td class="n">${fmt(r100(r.pred))}</td><td class="gapcell">${bar(r.gap)}<span class="gtxt">${g>=0?'+':'−'}${fmt(Math.abs(g))} ${g>=0?'above':'below'} estimate</span></td><td><span class="tag ${look?'look':'skip'}">${look?'Look closer':'Skip'}</span>${r.hv?'<span class="hv">High-value county: gaps here are less reliable</span>':''}</td></tr>`}).join('')
     :`<tr><td colspan="6" class="empty">No counties match. Try another state, the 1 × rule, or "All counties".</td></tr>`;
   $('more').hidden=list.length<=limit;
 }
